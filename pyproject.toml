@@ -1,0 +1,52 @@
+[project]
+name = "python-homevolt"
+version = "0.1.0"
+description = "Python client for the Tibber Homevolt local API"
+readme = "README.md"
+requires-python = ">=3.13"
+license = {text = "MIT"}
+authors = [
+    {name = "Willem-Jan van Rootselaar", email = "liudgervr@gmail.com"}
+]
+maintainers = [
+    {name = "Willem-Jan van Rootselaar", email = "liudgervr@gmail.com"}
+]
+dependencies = [
+    "httpx>=0.27,<0.29",
+    "anyio>=4.4,<5",
+]
+
+[project.urls]
+Homepage = "https://github.com/liudger/python-homevolt"
+Documentation = "https://github.com/liudger/python-homevolt/README.md"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.3",
+    "pytest-cov>=4.1",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E203"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+warn_return_any = true
+warn_unreachable = true
+show_error_codes = true
+namespace_packages = true
+mypy_path = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"
+
